@@ -1,4 +1,4 @@
-[![GameSpice HUD - GameSpice addon](docs/banner.png)](https://moddingcommunity.com/a/149-gs-hud)
+[![GameSpice HUD - GameSpice addon](https://raw.githubusercontent.com/gamespice-platform/hud/main/docs/banner.png)](https://moddingcommunity.com/a/149-gs-hud)
 
 Godot 4.7+ addon for the shooter HUD with no art: kill feed, scoreboard, damage numbers, hit markers, crosshair, ammo and health widgets and a minimap, all bound to data, each as a pure model plus a thin drawing view. Part of the GameSpice addon family.
 
