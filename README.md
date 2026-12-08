@@ -4,12 +4,34 @@ Godot 4.7+ addon for the shooter HUD with no art: kill feed, scoreboard, damage 
 
 gs-hud is a [GameSpice](https://gamespice.net) addon, MIT licensed and built with Claude Code. Run its headless suite with `examples/hud_selftest.tscn`. The games in [Zee's Games](https://zeesgames.com) are built on the GameSpice addons and run on live servers, but none of them draws its HUD with this addon yet.
 
-## Install
+## Install / Getting started
 
 1. Copy `addons/gs_hud/` and `addons/gs_core/` into your project.
 2. Enable the addon in *Project > Project Settings > Plugins*.
 
+```bash
+git clone https://github.com/gamespice-platform/hud
+cp -r hud/addons/gs_hud your-project/addons/   # then enable the plugin
+```
+
 It needs only GameSpice Core ([gs_core](https://github.com/gamespice-platform/core)).
+
+## What it does
+
+| Class | What it does |
+| --- | --- |
+| `GSHudBlipSet` | The minimap's data: who is seen where, how long ago, and who may see them. |
+| `GSHudConfig` | Every tunable of GameSpice HUD. |
+| `GSHudCrosshairView` | Four ticks round the middle that open with fire and movement, and a hit marker over them. |
+| `GSHudFeed` | A bounded, self-expiring list of lines: the kill feed. |
+| `GSHudFeedLine` | One line of a [GSHudFeed]: fragments with a colour each (a kill is two names in team colours around a weapon) and the time it was pushed. |
+| `GSHudFeedView` | Draws a [GSHudFeed] right-aligned, newest at the bottom, one coloured run per fragment. |
+| `GSHudHitMarker` | When a hit marker shows and how strongly. |
+| `GSHudMeter` | A health or ammo bar as a model: the value, a smoothed value the bar shows, and a damage trail that waits and then drains. |
+| `GSHudMeterView` | A horizontal bar for health, armour or ammo drawn with _draw and no textures, over a [GSHudMeter]. |
+| `GSHudMinimapView` | A minimap drawn with _draw and no textures. |
+| `GSHudNumber` | One floating damage number of a [GSHudNumbers]: pooled, reused, never freed. |
+| `GSHudNumbers` | Floating damage numbers as a model: hits on one victim within `number_merge` seconds add into one number, a headshot flags it, a deterministic drift keeps stacked numbers apart. |
 
 ## Quick start
 
@@ -90,6 +112,10 @@ Zee's Games is a collection of games I made on GameSpice, for demonstration and 
 No shipped game uses it yet; the example scene shows it.
 
 The whole collection is at [zeesgames.com](https://zeesgames.com).
+
+## Documentation
+
+- [`docs/hud.md`](docs/hud.md): HUD models and views.
 
 ## Status
 
